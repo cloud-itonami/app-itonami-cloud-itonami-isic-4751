@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4751
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.textileretailoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4751")
+  (:iri-base "https://itonami.cloud/ns/textile-retail-operations#")
+
+  (class :textile-retail-operations/FabricInventoryItem
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-retail-operations/DomainGovernedArtifact])
+    (:primary-key :textile-retail-operations/entityId)
+    (:required [:textile-retail-operations/entityId :textile-retail-operations/materialType :textile-retail-operations/boltLengthMeters :textile-retail-operations/unitPricePerMeter :textile-retail-operations/vendorSku :textile-retail-operations/lastRestockTimestamp :textile-retail-operations/isLowStock])
+    (:invariant "Advisor must not propose reorder quantities exceeding 120% of trailing 30-day consumption rate.")
+    (:meaning "Advisory superstep that recommends reorder quantities, shift coverage, and quality escalation based on inventory velocity and transaction pa"))
+
+  (class :textile-retail-operations/CutYardageTransaction
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-retail-operations/DomainGovernedArtifact])
+    (:primary-key :textile-retail-operations/entityId)
+    (:required [:textile-retail-operations/entityId :textile-retail-operations/inventoryItemId :textile-retail-operations/metersCut :textile-retail-operations/totalAmount :textile-retail-operations/transactionTimestamp :textile-retail-operations/staffId])
+    (:invariant "Governor must reject any CutYardageTransaction where metersCut exceeds the remaining boltLengthMeters on the referenced FabricInventoryItem.")
+    (:meaning "Governance superstep that validates all state transitions against ISIC 4751 business rules, audit-ledger constraints, and consumer-protectio"))
+
+  (class :textile-retail-operations/FloorStaffMember
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-retail-operations/DomainGovernedArtifact])
+    (:primary-key :textile-retail-operations/entityId)
+    (:required [:textile-retail-operations/entityId :textile-retail-operations/displayName :textile-retail-operations/roleCategory :textile-retail-operations/certificationLevel :textile-retail-operations/isActive :textile-retail-operations/hiredTimestamp])
+    (:invariant "Phase transitions must follow the directed graph: receiving → selling → auditing → restocking → receiving; no backward edge except from audi")
+    (:meaning "StateGraph phase node representing the current operational stage (receiving, selling, auditing, restocking) within the supervised superstep"))
+
+  (class :textile-retail-operations/VendorSupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-retail-operations/DomainGovernedArtifact])
+    (:primary-key :textile-retail-operations/entityId)
+    (:required [:textile-retail-operations/entityId :textile-retail-operations/vendorName :textile-retail-operations/orderTimestamp :textile-retail-operations/expectedDeliveryTimestamp :textile-retail-operations/totalCost :textile-retail-operations/isFulfilled])
+    (:invariant "All CutYardageTransaction, VendorSupplyOrder, and QualityConcernFlag records must reference exactly one Store instance; cross-store referenc")
+    (:meaning "Aggregate root representing the independent fabric/notions storefront entity that owns all inventory, staff, and transaction records."))
+
+  (class :textile-retail-operations/QualityConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-retail-operations/DomainGovernedArtifact])
+    (:primary-key :textile-retail-operations/entityId)
+    (:required [:textile-retail-operations/entityId :textile-retail-operations/inventoryItemId :textile-retail-operations/concernType :textile-retail-operations/severityLevel :textile-retail-operations/flaggedTimestamp :textile-retail-operations/isResolved])
+    (:invariant "Physics solver must enforce that natural-fiber bolt degradation rate does not exceed 0.3% per month when stored under standard retail condit")
+    (:meaning "Process-physics solver configuration (physics.edn) that models bolt tension, cut precision, and shelf-life degradation for natural fiber fab"))
+
+  (class :textile-retail-operations/StoreShiftSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-retail-operations/DomainGovernedArtifact])
+    (:primary-key :textile-retail-operations/entityId)
+    (:required [:textile-retail-operations/entityId :textile-retail-operations/staffId :textile-retail-operations/shiftStartTimestamp :textile-retail-operations/shiftEndTimestamp :textile-retail-operations/isConfirmed])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A scheduled shift assignment linking a floor staff member to a time block for coverage planning."))
+
+  (relation :textile-retail-operations/inventoryItemHasTransaction
+    (:from :textile-retail-operations/FabricInventoryItem)
+    (:to :textile-retail-operations/CutYardageTransaction)
+    (:foreign-key :textile-retail-operations/entityId))
+
+  (relation :textile-retail-operations/transactionProcessedByStaff
+    (:from :textile-retail-operations/CutYardageTransaction)
+    (:to :textile-retail-operations/FloorStaffMember)
+    (:foreign-key :textile-retail-operations/entityId))
+
+  (relation :textile-retail-operations/vendorOrderCoversInventoryItem
+    (:from :textile-retail-operations/VendorSupplyOrder)
+    (:to :textile-retail-operations/FabricInventoryItem)
+    (:foreign-key :textile-retail-operations/entityId))
+
+  (relation :textile-retail-operations/inventoryItemHasQualityFlag
+    (:from :textile-retail-operations/FabricInventoryItem)
+    (:to :textile-retail-operations/QualityConcernFlag)
+    (:foreign-key :textile-retail-operations/entityId))
+
+  (relation :textile-retail-operations/staffAssignedToShift
+    (:from :textile-retail-operations/FloorStaffMember)
+    (:to :textile-retail-operations/StoreShiftSchedule)
+    (:foreign-key :textile-retail-operations/entityId))
+
+  (action :textile-retail-operations/record-cut-yardage-sale
+    (:target :textile-retail-operations/CutYardageTransaction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new cut-yardage transaction against an inventory item, deducting meters and updating stock levels."))
+
+  (action :textile-retail-operations/flag-quality-concern
+    (:target :textile-retail-operations/QualityConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a quality concern flag on an inventory item with severity classification and optional vendor escalation."))
+
+  (action :textile-retail-operations/place-vendor-supply-order
+    (:target :textile-retail-operations/VendorSupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new supply order to a registered vendor for restocking fabric or notions."))
+
+  (action :textile-retail-operations/assign-floor-staff-shift
+    (:target :textile-retail-operations/StoreShiftSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule a shift for a floor staff member within a defined time block."))
+
+  (action :textile-retail-operations/resolve-quality-concern
+    (:target :textile-retail-operations/QualityConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a quality concern flag as resolved after remediation or vendor response."))
+
+)
