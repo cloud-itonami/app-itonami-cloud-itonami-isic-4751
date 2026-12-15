@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-475-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4751",
+  "ontologySha256": "a8c7150bdf39f523a273b865cc3b2e1ddf616faf7ee0801e9f3248a36d22f052",
+  "ontologyMetadataSha256": "53d6c80e2f563e78256a9858d567371ff3d42e66e732f22012de5a9b2da69f6a",
+  "sdkTreeSha256": "f6eaf22650f47c227b17cb39dc3306fa49f78716914ee4f332dbdff7fc2caf45",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a568429041a9a547748bd414d008bb418f3b0f6f0803eef2063a41343397a605"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e3d17cbb96738d441d289e9b725e0dfc4f56b970b8f40eed7b2ee33590d3b85b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "af5a17ea17c284204d6491108a1213845f8d3cd9895866b3f2031453d71de82c"
+    },
+    {
+      "path": "sdk/ontology/actions/assignFloorStaffShift.ts",
+      "sha256": "412064d65dccd7380bc1659ae18830c60fcfa7e2b4db49d29943ed79248d1d7b"
+    },
+    {
+      "path": "sdk/ontology/actions/flagQualityConcern.ts",
+      "sha256": "2b1dc8c1aba5cf8399f6038394e749e837f37556241bcbb6f0ea776133753ee7"
+    },
+    {
+      "path": "sdk/ontology/actions/placeVendorSupplyOrder.ts",
+      "sha256": "c46a1459f65f447e5566f2281c7e37ce31b839731235e9b030986d3268ed8203"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCutYardageSale.ts",
+      "sha256": "5f3e33d968419cce56c9070f445d440324ea2a9cc4047b5554f001f3efb13de3"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveQualityConcern.ts",
+      "sha256": "b0631ccf0ff93e97e500f2be6bd85a1a0b2074053addd3ac84d8f9db64d29554"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "afee96f21da741c2aa02161fe1f98bb9a324e76e0449ce940e845898303df3db"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "510930dd3448bcdf0ed2f3a7d911586024f1777fd3a2a3a0e95b3eeda52e404c"
+    },
+    {
+      "path": "sdk/ontology/objects/CutYardageTransaction.ts",
+      "sha256": "9a57792cd15402bf0a2a255716f015879cca6ef2d26b4e3d7cb5e947207e46e0"
+    },
+    {
+      "path": "sdk/ontology/objects/FabricInventoryItem.ts",
+      "sha256": "34b557d9915583bf5e56919ef54a642b210717d633f74c000fad2b0d166e0376"
+    },
+    {
+      "path": "sdk/ontology/objects/FloorStaffMember.ts",
+      "sha256": "21c93b5c6437d7371a897712474d3a2d339ed0145fc809ef24b9172b2485ba93"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityConcernFlag.ts",
+      "sha256": "6153f69a5c13e74c6f3c0cfbdab19e2b020cac592b2931354a98f94173b8f5d6"
+    },
+    {
+      "path": "sdk/ontology/objects/StoreShiftSchedule.ts",
+      "sha256": "e7fac4b60fc0c79a72da3d1697efea63f00c2775fa492d77db80efa01726488d"
+    },
+    {
+      "path": "sdk/ontology/objects/VendorSupplyOrder.ts",
+      "sha256": "34fa65788671a2fa447b5117da518e5083917eb07717de8915338c6e8534d464"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
