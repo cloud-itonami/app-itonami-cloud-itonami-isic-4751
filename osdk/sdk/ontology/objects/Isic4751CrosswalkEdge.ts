@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FabricInventoryItem } from './FabricInventoryItem.js';
-import type { FloorStaffMember } from './FloorStaffMember.js';
+import type { Isic4751ConceptNode } from './Isic4751ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CutYardageTransaction {
+export namespace Isic4751CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inventoryItemId'
-    | 'metersCut'
-    | 'staffId'
-    | 'totalAmount'
-    | 'transactionTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly inventoryItem: $SingleLinkAccessor<FabricInventoryItem>;
-    readonly processedTransactions: FloorStaffMember.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4751ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace CutYardageTransaction {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace CutYardageTransaction {
     /**
      *   property status: active
      *
-     *   display name: 'InventoryItemId'
+     *   display name: 'MappingRelation'
      */
-    readonly inventoryItemId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MetersCut'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly metersCut: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StaffId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly staffId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAmount'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalAmount: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransactionTimestamp'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly transactionTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace CutYardageTransaction {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CutYardageTransaction, CutYardageTransaction.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4751CrosswalkEdge, Isic4751CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CutYardageTransaction.Props = keyof CutYardageTransaction.Props,
-  > = $Osdk.Instance<CutYardageTransaction, OPTIONS, K>;
+    K extends keyof Isic4751CrosswalkEdge.Props = keyof Isic4751CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4751CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CutYardageTransaction.Props = keyof CutYardageTransaction.Props,
+    K extends keyof Isic4751CrosswalkEdge.Props = keyof Isic4751CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CutYardageTransaction extends $ObjectTypeDefinition {
+export interface Isic4751CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CutYardageTransaction';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4751CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CutYardageTransaction.ObjectSet;
-    props: CutYardageTransaction.Props;
-    linksType: CutYardageTransaction.Links;
-    strictProps: CutYardageTransaction.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CutYardageTransaction';
-    description: 'A single sale event where a customer purchases a measured length of fabric or notions from the counter.';
-    displayName: 'Cut-Yardage Transaction';
+    objectSet: Isic4751CrosswalkEdge.ObjectSet;
+    props: Isic4751CrosswalkEdge.Props;
+    linksType: Isic4751CrosswalkEdge.Links;
+    strictProps: Isic4751CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4751CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4751 concepts to external registries.';
+    displayName: 'ISIC-4751 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface CutYardageTransaction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inventoryItem: $ObjectMetadata.Link<FabricInventoryItem, false>;
-      processedTransactions: $ObjectMetadata.Link<FloorStaffMember, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4751ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface CutYardageTransaction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface CutYardageTransaction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InventoryItemId'
+       *   display name: 'MappingRelation'
        */
-      inventoryItemId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MetersCut'
+       *   display name: 'OntologyVerificationState'
        */
-      metersCut: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StaffId'
+       *   display name: 'RepositoryAnchorId'
        */
-      staffId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAmount'
+       *   display name: 'TargetConceptCode'
        */
-      totalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransactionTimestamp'
+       *   display name: 'TargetSchemeCode'
        */
-      transactionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface CutYardageTransaction extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CutYardageTransaction';
+    rid: 'ri.Isic4751CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CutYardageTransaction = {
+export const Isic4751CrosswalkEdge = {
   type: 'object',
-  apiName: 'CutYardageTransaction',
+  apiName: 'Isic4751CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CutYardageTransaction',
+    rid: 'ri.Isic4751CrosswalkEdge',
   },
-} satisfies CutYardageTransaction & { internalDoNotUseMetadata: { rid: string } } as CutYardageTransaction;
+} satisfies Isic4751CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4751CrosswalkEdge;

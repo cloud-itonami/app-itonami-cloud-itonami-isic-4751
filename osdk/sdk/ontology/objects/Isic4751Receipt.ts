@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CutYardageTransaction } from './CutYardageTransaction.js';
-import type { VendorSupplyOrder } from './VendorSupplyOrder.js';
-import type { QualityConcernFlag } from './QualityConcernFlag.js';
+import type { Isic4751SchemeEntry } from './Isic4751SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FabricInventoryItem {
+export namespace Isic4751Receipt {
   export type PropertyKeys =
-    | 'boltLengthMeters'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLowStock'
-    | 'lastRestockTimestamp'
-    | 'materialType'
-    | 'unitPricePerMeter'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vendorSku';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly qualityFlags: QualityConcernFlag.ObjectSet;
-    readonly transactions: CutYardageTransaction.ObjectSet;
-    readonly vendorOrder: $SingleLinkAccessor<VendorSupplyOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4751SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoltLengthMeters'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly boltLengthMeters: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,12 +58,6 @@ export namespace FabricInventoryItem {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,27 +70,39 @@ export namespace FabricInventoryItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsLowStock'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLowStock: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRestockTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly lastRestockTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPricePerMeter'
+     *   display name: 'RootCid'
      */
-    readonly unitPricePerMeter: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,41 +118,41 @@ export namespace FabricInventoryItem {
     /**
      *   property status: active
      *
-     *   display name: 'VendorSku'
+     *   display name: 'VerifiedAt'
      */
-    readonly vendorSku: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FabricInventoryItem, FabricInventoryItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4751Receipt, Isic4751Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FabricInventoryItem.Props = keyof FabricInventoryItem.Props,
-  > = $Osdk.Instance<FabricInventoryItem, OPTIONS, K>;
+    K extends keyof Isic4751Receipt.Props = keyof Isic4751Receipt.Props,
+  > = $Osdk.Instance<Isic4751Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FabricInventoryItem.Props = keyof FabricInventoryItem.Props,
+    K extends keyof Isic4751Receipt.Props = keyof Isic4751Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FabricInventoryItem extends $ObjectTypeDefinition {
+export interface Isic4751Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FabricInventoryItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4751Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FabricInventoryItem.ObjectSet;
-    props: FabricInventoryItem.Props;
-    linksType: FabricInventoryItem.Links;
-    strictProps: FabricInventoryItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FabricInventoryItem';
-    description: 'A bolt or roll of woven/knit fabric, thread, trim, or notion tracked in store inventory.';
-    displayName: 'Fabric Inventory Item';
+    objectSet: Isic4751Receipt.ObjectSet;
+    props: Isic4751Receipt.Props;
+    linksType: Isic4751Receipt.Links;
+    strictProps: Isic4751Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4751Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4751.';
+    displayName: 'ISIC-4751 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface FabricInventoryItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      qualityFlags: $ObjectMetadata.Link<QualityConcernFlag, true>;
-      transactions: $ObjectMetadata.Link<CutYardageTransaction, true>;
-      vendorOrder: $ObjectMetadata.Link<VendorSupplyOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4751SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BoltLengthMeters'
+       *   display name: 'CanonicalTargetId'
        */
-      boltLengthMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface FabricInventoryItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,27 +205,39 @@ export interface FabricInventoryItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLowStock'
+       *   display name: 'OntologyVerificationState'
        */
-      isLowStock: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRestockTimestamp'
+       *   display name: 'ReceiptId'
        */
-      lastRestockTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'RepositoryAnchorId'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPricePerMeter'
+       *   display name: 'RootCid'
        */
-      unitPricePerMeter: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,25 +253,25 @@ export interface FabricInventoryItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VendorSku'
+       *   display name: 'VerifiedAt'
        */
-      vendorSku: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FabricInventoryItem';
+    rid: 'ri.Isic4751Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FabricInventoryItem = {
+export const Isic4751Receipt = {
   type: 'object',
-  apiName: 'FabricInventoryItem',
+  apiName: 'Isic4751Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FabricInventoryItem',
+    rid: 'ri.Isic4751Receipt',
   },
-} satisfies FabricInventoryItem & { internalDoNotUseMetadata: { rid: string } } as FabricInventoryItem;
+} satisfies Isic4751Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4751Receipt;
